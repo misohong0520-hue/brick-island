@@ -1,0 +1,648 @@
+/* Island HUD */
+.vitals,
+.island-time,
+.tool-link,
+.field-action,
+.level-badge,
+.life-track,
+.xp-line,
+.xp-line span,
+.log-tabs,
+.gear-cost,
+.log-footer,
+.log-footer span,
+.completed {
+  display: flex;
+  align-items: center;
+}
+.vitals {
+  margin-top: 16px;
+  gap: 11px;
+  width: fit-content;
+  padding: 4px 7px 4px 4px;
+  border-radius: 27px;
+  background: #102d50ee;
+  box-shadow:
+    inset 0 2px 1px #fff4,
+    0 3px 0 #10294344;
+}
+.level-badge {
+  position: relative;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ffea86;
+  background: linear-gradient(#ffe778, #ffae15);
+  color: #162f50;
+  box-shadow: inset 0 -4px #e88708;
+  font: 1000 23px/1 var(--number);
+  padding-top: 9px;
+}
+.level-badge span {
+  position: absolute;
+  top: 2px;
+  font-size: 12px;
+}
+.life-track {
+  position: relative;
+  width: clamp(108px, 9.2vw, 154px);
+  height: 15px;
+  background: #071f39;
+  border-radius: 20px;
+  margin: 4px 0;
+}
+.life-track svg {
+  position: absolute;
+  left: -9px;
+  z-index: 1;
+  stroke: #fff7ce;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 1px 1px #281e26aa);
+}
+.life-track i,
+.xp-line i {
+  height: 100%;
+  background: linear-gradient(#ff7770, #f52846 70%);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 2px #fff5,
+    inset 0 -2px #8c112858;
+  transition: width 0.22s;
+}
+.hunger i {
+  background: linear-gradient(#ffde48, #ff9326);
+}
+.life-track b {
+  position: absolute;
+  right: 6px;
+  color: white;
+  font: 1000 13px var(--number);
+  text-shadow: 0 1px 2px #48121b;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px #67252c70;
+}
+.snack {
+  width: 39px;
+  position: relative;
+}
+.snack svg,
+.tool-link svg {
+  width: 100%;
+  filter: drop-shadow(0 1px 1px #09274755);
+}
+.snack span,
+.tool-link b {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  color: white;
+  font: 1000 15px var(--number);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+}
+.brand .mission {
+  margin-top: 10px;
+}
+.island-time,
+.tool-link,
+.field-action {
+  position: absolute;
+  right: var(--edge);
+  border-radius: 28px;
+  color: white;
+  background: #102c49e8;
+  gap: 7px;
+  padding: 5px 13px;
+  box-shadow:
+    0 3px 0 #10294344,
+    inset 0 2px #fff3;
+}
+.island-time {
+  left: 50%;
+  top: calc(var(--edge) + 53px);
+  transform: translateX(-50%);
+  right: auto;
+  font-size: 16px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.island-time svg {
+  width: 20px;
+  height: 20px;
+  color: #ffda4b;
+  fill: #ffbc28;
+}
+.island-time b {
+  font: 1000 16px var(--number);
+  letter-spacing: 0.02em;
+}
+.tool-link {
+  top: calc(var(--edge) + 70px);
+  font-size: 18px;
+  padding: 3px 10px 3px 5px;
+}
+.tool-link svg {
+  width: 38px;
+  height: 38px;
+}
+.tool-link b {
+  top: -7px;
+  bottom: auto;
+  background: #ff443f;
+  min-width: 22px;
+  line-height: 22px;
+  border: 2px solid #fff4c7;
+  border-radius: 50%;
+  -webkit-text-stroke: 0;
+}
+.field-action {
+  bottom: calc(var(--edge) + 76px);
+  border: 3px solid var(--ink);
+  background: #ffce24;
+  color: var(--ink);
+  padding: 8px 13px 8px 9px;
+  border-radius: 18px;
+  font-size: 20px;
+  box-shadow:
+    0 4px var(--ink),
+    inset 0 -4px #d68311,
+    inset 0 3px #fff7ac;
+}
+.field-action svg {
+  width: 37px;
+  height: 37px;
+}
+.field-action.battle {
+  background: #ff6045;
+  color: #fff;
+  box-shadow:
+    0 4px var(--ink),
+    inset 0 -4px #c0332c,
+    inset 0 3px #ffaf83;
+}
+.field-action kbd {
+  font-size: 18px;
+  line-height: 30px;
+  min-width: 30px;
+}
+.field-action ~ .move-hint {
+  display: none;
+}
+.hurt-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 120px #ff3232cc;
+  animation: sting 0.5s both;
+}
+@keyframes sting {
+  to {
+    opacity: 0;
+  }
+}
+.toast {
+  pointer-events: none;
+  top: max(19%, 130px);
+}
+.offline {
+  bottom: calc(var(--edge) + 149px);
+}
+/* Adventure journal */
+.logbook {
+  width: min(552px, 89vw);
+  padding: 20px 25px 15px;
+  touch-action: pan-y;
+}
+.logbook button {
+  touch-action: pan-y;
+}
+.logbook h2 {
+  margin: 0 0 14px;
+}
+.logbook h2 svg {
+  width: 39px;
+  height: 39px;
+}
+.xp-line {
+  justify-content: center;
+  gap: 13px;
+  padding: 10px 15px;
+  background: #163456;
+  border-radius: 16px;
+  color: white;
+  font-size: 16px;
+}
+.xp-line strong {
+  font: 1000 19px var(--number);
+  color: #ffdc43;
+}
+.xp-line span {
+  gap: 6px;
+}
+.xp-line div {
+  position: relative;
+  flex: 1;
+  background: #0a233c;
+  border-radius: 12px;
+  height: 20px;
+}
+.xp-line i {
+  display: block;
+  background: linear-gradient(#47ede7, #00a5bb);
+}
+.xp-line b {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font: 1000 13px/20px var(--number);
+  text-shadow: 0 1px 2px #163456;
+}
+.log-tabs {
+  border-bottom: 2px solid #b6cccf;
+  margin: 13px 0 11px;
+  gap: 8px;
+}
+.log-tabs button {
+  flex: 1;
+  border-radius: 14px 14px 0 0;
+  background: #deedef;
+  gap: 7px;
+  padding: 10px 6px;
+  font-size: 18px;
+}
+.log-tabs button[aria-pressed='true'] {
+  background: #ffcf31;
+  box-shadow: inset 0 -4px #f09a11;
+}
+.log-tabs i {
+  border-radius: 50%;
+  background: #fd443a;
+  width: 10px;
+  height: 10px;
+}
+.quest-list,
+.forge-list {
+  display: grid;
+  gap: 6px;
+}
+.quest-line,
+.gear-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 11px;
+  background: #f4f0dd;
+  border-radius: 14px;
+}
+.quest-line > svg {
+  width: 41px;
+  height: 41px;
+}
+.quest-line div,
+.gear-info {
+  flex: 1;
+}
+.logbook small,
+.gear-info strong,
+.quest-line strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+}
+.logbook small {
+  color: #466074;
+  font-size: 15px;
+  line-height: 1.24;
+}
+.quest-line b {
+  font: 1000 15px var(--number);
+  color: #066272;
+}
+.log-action,
+.log-guide,
+.completed {
+  width: 72px;
+  justify-content: center;
+  gap: 4px;
+  font-size: 17px;
+  padding: 7px 2px;
+  border-radius: 11px;
+}
+.log-action {
+  background: #ffd333;
+  box-shadow:
+    0 2px 0 #142f50,
+    inset 0 2px #fff4a1,
+    inset 0 -3px #ef9613;
+  border: 2px solid var(--ink);
+}
+.log-guide {
+  background: #dbe8ed;
+  box-shadow: 0 2px #acc5ce;
+  font-size: 16px;
+}
+.completed {
+  color: #00784c;
+}
+.completed svg {
+  width: 18px;
+}
+.gear-row {
+  gap: 18px;
+  padding: 16px;
+}
+.gear-row > svg {
+  width: 80px;
+  height: 80px;
+}
+.gear-info strong {
+  font-size: 21px;
+}
+.gear-cost {
+  gap: 8px;
+  margin-top: 7px;
+}
+.gear-cost button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #0c6c58;
+  background: #caf0de;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font: 1000 15px var(--number);
+}
+.gear-cost button.lack {
+  background: #ffdac6;
+  color: #942e1f;
+}
+.gear-cost svg,
+.log-footer svg {
+  width: 27px;
+  height: 27px;
+}
+.forge-list p {
+  font-size: 16px;
+  text-align: center;
+  color: #486481;
+  margin: 9px 0;
+}
+.log-footer {
+  gap: 10px;
+  margin: 14px 0 10px;
+  justify-content: space-between;
+}
+.log-footer button,
+.log-footer span {
+  font-size: 17px;
+  gap: 5px;
+}
+.log-footer button {
+  padding: 5px 12px;
+  color: #113e5b;
+  background: #95e6df;
+  box-shadow: 0 2px #389991;
+  border-radius: 12px;
+}
+.logbook button:disabled {
+  background: #dee6e6;
+  box-shadow: 0 2px #b1c4c8;
+  border-color: #b1c4c8;
+  color: #728396;
+  filter: none;
+  scale: 1;
+  cursor: default;
+}
+.log-tip {
+  text-align: center;
+  color: #416087;
+  font-size: 16px;
+}
+@media (max-width: 1000px) {
+  .vitals {
+    gap: 9px;
+  }
+  .life-track {
+    width: 93px;
+  }
+  .level-badge {
+    width: 39px;
+    height: 39px;
+    font-size: 21px;
+  }
+  .snack {
+    width: 33px;
+  }
+  .quickbar {
+    --cell: clamp(40px, 5.25vw, 48px);
+  }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .vitals {
+    margin-top: 10px;
+    gap: 8px;
+    padding: 2px 5px 2px 2px;
+  }
+  .level-badge {
+    width: 35px;
+    height: 35px;
+    font-size: 19px;
+  }
+  .level-badge span {
+    font-size: 10px;
+  }
+  .life-track {
+    width: 79px;
+    height: 12px;
+    margin: 4px 0;
+  }
+  .life-track svg {
+    width: 17px;
+  }
+  .life-track b {
+    font-size: 11px;
+  }
+  .snack {
+    width: 31px;
+  }
+  .snack span {
+    font-size: 13px;
+  }
+  .brand .mission {
+    margin-top: 7px;
+  }
+  .tool-link {
+    top: 192px;
+    gap: 3px;
+    font-size: 14px;
+    right: var(--edge);
+    padding: 2px 9px 2px 2px;
+  }
+  .tool-link svg {
+    width: 29px;
+    height: 29px;
+  }
+  .tool-link:has(b) {
+    padding-right: 18px;
+  }
+  .tool-link kbd,
+  .field-action kbd {
+    display: none;
+  }
+  .field-action {
+    bottom: calc(213px + env(safe-area-inset-bottom));
+    right: 18px;
+    padding: 5px 11px;
+    font-size: 17px;
+  }
+  .field-action svg {
+    width: 28px;
+    height: 28px;
+  }
+  .offline {
+    left: var(--edge);
+    top: 198px;
+    bottom: auto;
+  }
+  .toast {
+    top: 30%;
+    font-size: 16px;
+    max-width: 94vw;
+    white-space: normal;
+    text-align: center;
+    width: max-content;
+    padding: 9px 15px;
+  }
+  .pickup {
+    flex-wrap: wrap;
+    width: 96%;
+    gap: 4px;
+  }
+  .pickup span {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+  .pickup svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+@media (max-width: 650px) {
+  .island-time {
+    top: calc(var(--edge) + 124px);
+    left: var(--edge);
+    transform: none;
+    font-size: 14px;
+    padding: 3px 10px;
+  }
+  .island-time b {
+    font-size: 14px;
+  }
+  .island-time svg {
+    width: 17px;
+  }
+  .logbook {
+    padding: 13px 10px;
+    width: min(89vw, 480px);
+  }
+  .logbook h2 {
+    font-size: 22px;
+    margin-bottom: 9px;
+  }
+  .logbook h2 svg {
+    width: 31px;
+    height: 31px;
+  }
+  .xp-line {
+    gap: 8px;
+    padding: 7px 10px;
+  }
+  .xp-line strong,
+  .xp-line span {
+    font-size: 14px;
+  }
+  .xp-line b {
+    font-size: 11px;
+  }
+  .log-tabs {
+    margin: 9px 0;
+    gap: 5px;
+  }
+  .log-tabs button {
+    font-size: 16px;
+    padding: 7px 3px;
+  }
+  .quest-line,
+  .gear-row {
+    gap: 6px;
+    padding: 7px 5px;
+  }
+  .quest-line > svg {
+    width: 31px;
+    height: 31px;
+  }
+  .quest-line strong,
+  .gear-info strong {
+    font-size: 16px;
+  }
+  .logbook small,
+  .log-tip {
+    font-size: 13px;
+  }
+  .quest-line b {
+    font-size: 12px;
+  }
+  .log-action,
+  .log-guide,
+  .completed {
+    width: 52px;
+    font-size: 14px;
+    gap: 1px;
+  }
+  .log-footer {
+    gap: 5px;
+  }
+  .log-footer button,
+  .log-footer span {
+    font-size: 14px;
+    padding: 4px;
+    gap: 2px;
+  }
+  .gear-row > svg {
+    width: 52px;
+    height: 52px;
+  }
+  .gear-cost button {
+    padding: 3px 5px;
+    font-size: 13px;
+  }
+  .gear-cost svg,
+  .log-footer svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-height: 510px) and (min-width: 600px) {
+  .tool-link {
+    top: 80px;
+    right: calc(var(--edge) + 96px);
+  }
+  .field-action {
+    bottom: 151px;
+  }
+  .quickbar {
+    --cell: clamp(33px, 4.7vw, 42px);
+  }
+  .toast {
+    top: 33%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hurt-fx {
+    display: none;
+  }
+  .life-track i {
+    transition: none;
+  }
+}

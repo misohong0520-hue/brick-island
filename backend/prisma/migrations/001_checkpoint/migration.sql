@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS "Checkpoint" (
+    "slot" TEXT NOT NULL,
+    "x" DOUBLE PRECISION NOT NULL,
+    "z" DOUBLE PRECISION NOT NULL,
+    "yaw" DOUBLE PRECISION NOT NULL,
+    "visited" TEXT[] NOT NULL,
+    CONSTRAINT "Checkpoint_pkey" PRIMARY KEY ("slot")
+);

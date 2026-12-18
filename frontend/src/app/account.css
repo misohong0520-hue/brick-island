@@ -1,0 +1,614 @@
+.account-button {
+  height: 51px;
+  max-width: 155px;
+  padding: 2px 15px 3px 3px;
+  gap: 6px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  font-size: 19px;
+  box-shadow:
+    0 3px var(--ink),
+    0 6px 9px #0b29384a,
+    inset 0 2px white,
+    inset 0 -4px #cedae4;
+}
+.account-button svg {
+  flex: none;
+  width: 39px;
+}
+.account-button span,
+.member-id strong,
+.member-id small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.passport,
+.passport button,
+.passport input,
+.passport label {
+  touch-action: pan-y;
+}
+.passport {
+  width: min(770px, 91vw);
+  display: grid;
+  grid-template-columns: 41% 59%;
+  min-height: 444px;
+  position: relative;
+}
+.passport-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding: 36px 14px 32px;
+  background: linear-gradient(172deg, #0997eb, #22d8d1 69%, #1fc4c7);
+  border-right: 3px solid var(--ink);
+}
+.passport-cover:before,
+.passport-cover:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, #fff3 0 3px, #fff0 4px) 0 0 / 31px 31px;
+  mask-image: linear-gradient(140deg, #000, transparent 40%, transparent 75%, #000);
+}
+.passport-cover:after {
+  inset: auto -70% 0;
+  height: 31%;
+  background: #047da559;
+  mask-image: none;
+  border-radius: 50% 50% 0 0;
+  border-top: 3px solid #fff5;
+  transform: rotate(-4deg);
+}
+.passport-cover > svg {
+  width: 100%;
+  max-width: 284px;
+  margin: 24px 0 17px;
+  filter: drop-shadow(0 5px #11528024);
+}
+.passport-logo {
+  color: white;
+  font: 1000 29px/0.98 var(--number);
+  letter-spacing: -0.055em;
+  transform: skew(-7deg) rotate(-2deg);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 5px var(--ink);
+  text-shadow:
+    0 3px var(--ink),
+    0 6px #0654786b;
+}
+.passport-logo span {
+  color: #ffdb32;
+}
+.passport-caption {
+  font-size: 26px;
+  color: #fff;
+  text-shadow: 0 2px #014066;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px #173d59;
+}
+.passport-sub {
+  margin-top: 9px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #fff;
+  text-shadow: 0 1px 2px #055b7c;
+}
+.passport-form {
+  padding: 33px 38px 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.passport-form h2 {
+  font-size: 28px;
+  margin: 0 0 17px;
+  justify-content: flex-start;
+}
+.passport-form .close {
+  background: #dfedef;
+  border: 2px solid var(--ink);
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+  box-shadow: 0 2px var(--ink);
+}
+.passport-form .close svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 3;
+}
+.pass-tabs {
+  display: flex;
+  gap: 3px;
+  border-radius: 15px;
+  background: #dce7eb;
+  padding: 4px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 2px #b6cfd9;
+}
+.pass-tabs button {
+  color: #445e73;
+  border: 2px solid transparent;
+  flex: 1;
+  font-size: 17px;
+  border-radius: 12px;
+  padding: 7px 2px;
+}
+.pass-tabs button[aria-selected='true'],
+.pass-tabs button[aria-pressed='true'] {
+  background: #fffef5;
+  box-shadow: 0 2px #142f50;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.pass-tabs button:hover,
+.passport-form button:hover {
+  scale: 1;
+}
+.pass-field {
+  display: block;
+  font-size: 17px;
+  margin: 0 0 14px;
+}
+.pass-field > span {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #acc5d2;
+  border-radius: 13px;
+  box-shadow: inset 0 2px #132e4c0a;
+  color: #4d6e88;
+  margin-top: 5px;
+  padding-left: 12px;
+  gap: 9px;
+}
+.pass-field > span:focus-within {
+  border-color: #0084be;
+  box-shadow: 0 0 0 3px #04c1fb27;
+}
+.pass-field input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  padding: 11px 6px 11px 0;
+  font:
+    700 16px/1.4 var(--number),
+    sans-serif;
+  user-select: text;
+}
+.pass-field input::placeholder {
+  color: #7891a3;
+  font-weight: 500;
+  font-size: 15px;
+}
+.pass-field svg {
+  height: 19px;
+  width: 19px;
+}
+.pass-field button {
+  padding: 12px;
+}
+.pass-copy {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  cursor: pointer;
+}
+.pass-copy input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #027b8a;
+  flex: none;
+}
+.passport-form .wide {
+  font-size: 20px;
+  padding: 11px;
+  margin-top: 5px;
+}
+.passport-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.pass-guest,
+.sign-out {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #09617d;
+  margin: 18px auto 0;
+  font-size: 17px;
+}
+.guest-note {
+  color: #5b7182;
+  font-size: 14px;
+  text-align: center;
+  margin: 5px 0 0;
+}
+.account-error {
+  background: #ffe4d9;
+  color: #942f20;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  margin: 11px 0 0;
+  padding: 9px 11px;
+}
+.account-error svg {
+  flex: none;
+}
+.social-login {
+  margin: 0 0 16px;
+}
+.social-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.social-button {
+  gap: 8px;
+  min-height: 45px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  font:
+    600 14px/1.3 Arial,
+    sans-serif;
+  white-space: nowrap;
+}
+.social-button.google {
+  background: #fff;
+  border: 1px solid #747775;
+  color: #1f1f1f;
+}
+.social-button.kakao {
+  background: #fee500;
+  color: #000000d9;
+}
+.social-button svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.social-button:hover:not(:disabled) {
+  box-shadow: 0 2px 5px #142f503b;
+  filter: brightness(0.98);
+}
+.passport-form .social-button:disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+.social-note,
+.setup-link,
+.social-retry {
+  color: #49687e;
+  font-size: 14px;
+  margin: 8px auto 0;
+  text-align: center;
+  line-height: 1.35;
+}
+.social-retry,
+.social-note:first-child {
+  margin: 0 auto 8px;
+}
+.setup-link {
+  gap: 10px;
+  padding: 2px 8px;
+}
+.setup-link u,
+.social-retry {
+  text-underline-offset: 3px;
+  color: #006888;
+}
+.social-setup {
+  word-break: keep-all;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.social-setup .pass-tabs {
+  margin-bottom: 13px;
+}
+.social-setup a {
+  display: inline-flex;
+  align-items: center;
+  color: #026281;
+  gap: 6px;
+  text-underline-offset: 3px;
+}
+.social-setup ol {
+  padding-left: 18px;
+  margin: 10px 0;
+}
+.social-setup li + li {
+  margin-top: 9px;
+}
+.social-setup code {
+  font:
+    600 12px/1.45 Consolas,
+    monospace;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.social-setup p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #506c7e;
+}
+.callback-line,
+.key-list {
+  border-radius: 9px;
+  margin-top: 5px;
+  background: #e2f1f2;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+.callback-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 2px;
+}
+.callback-line b {
+  display: block;
+  color: #05637d;
+  font-weight: 400;
+}
+.callback-line div {
+  min-width: 0;
+}
+.callback-line code {
+  display: block;
+  word-break: break-all;
+}
+.callback-line button {
+  flex: none;
+  height: 36px;
+  width: 36px;
+}
+.social-setup small {
+  color: #066445;
+}
+.social-setup .pass-guest {
+  margin-top: 12px;
+}
+@media (max-width: 385px) {
+  .social-buttons {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .social-button {
+    min-height: 40px;
+  }
+}
+.sync-status {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  color: #08654e;
+}
+.sync-status.danger {
+  color: #9b351d;
+}
+.sync-status svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+.sync-spin {
+  animation: spin 0.85s linear infinite;
+}
+.pause-profile {
+  margin: 0 auto 12px;
+  padding: 7px 13px;
+  background: #d8f2e8;
+  border-radius: 14px;
+}
+.member-id {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin: 4px 0 18px;
+}
+.member-id svg {
+  width: 67px;
+  flex: none;
+}
+.member-id > div {
+  min-width: 0;
+}
+.member-id strong,
+.member-id small {
+  display: block;
+  font-weight: 400;
+  font-size: 24px;
+}
+.member-id small {
+  font: 700 15px var(--number);
+  color: #56697d;
+}
+.island-summary {
+  background: #dfefee;
+  border: 2px solid #b9dbdd;
+  padding: 16px;
+  border-radius: 17px;
+  margin-bottom: 18px;
+}
+.island-summary > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 2px dashed #a5cbcf;
+  font-size: 17px;
+}
+.island-summary b {
+  background: #ffdc60;
+  box-shadow: inset 0 -2px #ffaf22;
+  border: 2px solid var(--ink);
+  padding: 1px 13px;
+  border-radius: 15px;
+  font: 1000 17px var(--number);
+}
+.island-summary > div span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.save-blocked {
+  width: min(418px, 92vw);
+  max-height: 93dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  background: var(--cream);
+  border-radius: 25px;
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px var(--ink);
+  padding: 25px;
+  text-align: center;
+}
+.save-blocked > svg {
+  width: 69px;
+}
+.save-blocked h2 {
+  margin: 14px 0;
+  font-size: 24px;
+}
+.save-blocked p {
+  font-size: 17px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+@media (max-width: 1030px), (pointer: coarse) {
+  .account-button {
+    padding: 0;
+    width: 51px;
+  }
+  .account-button span {
+    display: none;
+  }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .account-button {
+    height: 42px;
+    width: 42px;
+  }
+  .account-button svg {
+    width: 35px;
+  }
+}
+@media (max-width: 680px) {
+  .passport {
+    display: block;
+    min-height: 0;
+    width: min(410px, 90vw);
+  }
+  .passport-cover {
+    border: 0;
+    border-bottom: 3px solid var(--ink);
+    height: 106px;
+    display: flex;
+    align-items: flex-start;
+    padding: 15px 18px;
+  }
+  .passport-cover > svg {
+    position: absolute;
+    right: 15px;
+    width: 32%;
+    height: auto;
+    max-height: 99px;
+    margin: 0;
+  }
+  .passport-caption {
+    font-size: 17px;
+    margin-top: 12px;
+    -webkit-text-stroke: 0;
+    color: var(--ink);
+    text-shadow: none;
+  }
+  .passport-sub {
+    display: none;
+  }
+  .passport-logo {
+    font-size: 22px;
+    -webkit-text-stroke: 4px var(--ink);
+  }
+  .passport-form {
+    padding: 17px 19px 20px;
+    position: relative;
+  }
+  .passport-form .close {
+    right: 18px;
+    top: 14px;
+  }
+  .passport-form h2 {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .pass-tabs,
+  .pass-field {
+    margin-bottom: 12px;
+  }
+  .pass-copy {
+    font-size: 14px;
+  }
+}
+@media (max-width: 374px) {
+  nav {
+    gap: 5px;
+  }
+  nav .account-button,
+  nav .circle:not(.jump) {
+    width: 36px;
+    height: 36px;
+  }
+  .account-button svg {
+    width: 29px;
+  }
+  .brand h1 {
+    font-size: 21px;
+  }
+  .passport-cover {
+    height: 88px;
+  }
+  .passport-logo {
+    font-size: 19px;
+  }
+}
+@media (max-height: 580px) {
+  .passport {
+    min-height: 0;
+  }
+  .passport-form {
+    padding: 18px 24px 19px;
+  }
+  .passport-cover {
+    padding: 18px 9px;
+  }
+  .pass-field,
+  .pass-tabs {
+    margin-bottom: 9px;
+  }
+  .passport-cover > svg {
+    max-height: 170px;
+  }
+}

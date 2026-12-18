@@ -1,0 +1,365 @@
+.tool-link.garage-link {
+  top: calc(var(--edge) + 123px);
+}
+.garage h2,
+.garage h3,
+.route,
+.garage .parts,
+.garage .parts span,
+.upgrade,
+.garage button,
+.upgrade-title span,
+.travel-action,
+.travel-guide,
+.boss-meter,
+.boss-meter span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.garage h2 {
+  margin-bottom: 10px;
+}
+.garage .route,
+.travel-guide,
+.boss-meter {
+  background: #122e50f2;
+  color: white;
+  border-radius: 18px;
+  padding: 11px;
+  font-size: 17px;
+}
+.route svg {
+  width: 18px;
+  height: 18px;
+  color: #ffcf31;
+}
+.route .found {
+  color: #6affda;
+}
+.vehicle-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 12px 0 15px;
+}
+.vehicle-list > div {
+  padding: 5px 10px 12px;
+  border: 2px solid #b4dce2;
+  border-radius: 18px;
+  background: linear-gradient(#c5f3ff, #e7faff 63%);
+  text-align: center;
+}
+.vehicle-list > div + div {
+  background: linear-gradient(#ffe89c, #fff2d2 63%);
+  border-color: #f4d280;
+}
+.vehicle-list > div > svg {
+  height: 88px;
+  filter: drop-shadow(0 3px 1px #20375a30);
+}
+.garage h3 {
+  font-size: 21px;
+  margin: 0;
+  font-weight: 400;
+}
+.garage .parts {
+  height: 34px;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.parts span {
+  font: 1000 15px var(--number);
+  color: #b03536;
+}
+.parts svg,
+.upgrade button svg,
+.upgrade-title svg {
+  width: 23px;
+  height: 23px;
+}
+.parts span.enough {
+  color: #008664;
+}
+.vehicle-list button,
+.upgrade button,
+.travel-action {
+  font-size: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -4px #ed9519,
+    inset 0 2px #ffe898;
+  padding: 7px 10px 10px;
+  background: #ffce24;
+}
+.vehicle-list button {
+  width: 100%;
+}
+.garage button:disabled {
+  background: #d3e0e5;
+  color: #4c6173;
+  border-color: #adc0c6;
+  box-shadow: inset 0 -3px #b8cbd1;
+  cursor: default;
+}
+.garage .upgrade-title,
+.boss-meter span {
+  justify-content: space-between;
+}
+.upgrade-title span {
+  border-radius: 20px;
+  background: #eee1ff;
+  padding: 3px 10px;
+  font-size: 16px;
+  color: #63308c;
+}
+.garage .upgrade {
+  background: #f0eddd;
+  border-radius: 14px;
+  padding: 8px 11px;
+  gap: 10px;
+  text-align: left;
+  font-size: 18px;
+  margin-top: 6px;
+}
+.upgrade > svg {
+  width: 45px;
+  height: 45px;
+}
+.upgrade > div,
+.boss-meter > div {
+  flex: 1;
+}
+.upgrade b {
+  color: #793fb9;
+  font: 1000 18px var(--number);
+}
+.upgrade small {
+  display: block;
+  color: #516479;
+}
+.upgrade button {
+  font-size: 16px;
+  min-width: 119px;
+  gap: 4px;
+}
+.upgrade .forge-link {
+  background: #fffdf6;
+  box-shadow: inset 0 -3px #d0dbe3;
+}
+.work-tip {
+  font-size: 16px;
+  text-align: center;
+  color: #115d67;
+  margin-top: 13px;
+}
+.travel-action,
+.travel-guide,
+.boss-meter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.travel-action {
+  bottom: calc(var(--edge) + 101px);
+  font-size: 20px;
+  gap: 9px;
+  padding: 6px 15px 9px 10px;
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #ed9519,
+    inset 0 3px #fff189;
+}
+.travel-action svg {
+  width: 33px;
+  height: 33px;
+}
+.travel-guide {
+  bottom: var(--edge);
+  padding: 6px 16px 6px 10px;
+  gap: 8px;
+  border-radius: 26px;
+  pointer-events: none;
+}
+.travel-guide small {
+  color: #cfe8ff;
+  margin-left: 6px;
+  font-size: 16px;
+}
+.travel-guide svg {
+  width: 34px;
+  height: 34px;
+}
+.travel-action.remote {
+  bottom: calc(var(--edge) + 60px);
+}
+.boss-meter {
+  top: var(--edge);
+  min-width: min(325px, 42vw);
+  padding: 6px 15px 6px 7px;
+  gap: 10px;
+  pointer-events: none;
+  box-shadow: 0 3px #100c29b3;
+}
+.game:has(.boss-meter) .island-time {
+  display: none;
+}
+.boss-meter > svg {
+  width: 48px;
+  height: 48px;
+}
+.boss-meter b {
+  font: 900 16px var(--number);
+  color: #ffdc87;
+}
+.boss-meter > div > div {
+  height: 12px;
+  background: #0a1b37;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.boss-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(#ff9474, #ff3151);
+  transition: width 0.2s;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .tool-link.garage-link {
+    top: 235px;
+  }
+  .travel-guide {
+    bottom: max(13px, env(safe-area-inset-bottom));
+    padding: 5px 10px;
+    gap: 3px;
+    font-size: 15px;
+  }
+  .travel-guide svg {
+    width: 24px;
+    height: 24px;
+  }
+  .travel-guide small {
+    font-size: 13px;
+  }
+  .travel-action,
+  .travel-action.remote {
+    bottom: calc(155px + env(safe-area-inset-bottom));
+    font-size: 17px;
+    padding: 5px 12px 9px;
+  }
+  .travel-action:not(.remote) {
+    left: var(--edge);
+    transform: none;
+    bottom: calc(213px + env(safe-area-inset-bottom));
+  }
+  .travel-action kbd {
+    display: none;
+  }
+  .travel-action svg {
+    height: 27px;
+    width: 27px;
+  }
+  .boss-meter {
+    top: 142px;
+    left: var(--edge);
+    transform: none;
+    width: min(57vw, 275px);
+    gap: 4px;
+    font-size: 15px;
+    padding: 5px 9px;
+  }
+  .boss-meter > svg {
+    width: 32px;
+    height: 32px;
+  }
+  .boss-meter b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 560px) {
+  .garage {
+    padding: 18px 10px 14px;
+  }
+  .garage .route {
+    font-size: 14px;
+    padding: 10px 3px;
+    gap: 3px;
+  }
+  .vehicle-list {
+    gap: 5px;
+  }
+  .vehicle-list > div {
+    padding: 3px 3px 10px;
+  }
+  .vehicle-list > div > svg {
+    height: 68px;
+  }
+  .garage h3 {
+    font-size: 18px;
+  }
+  .garage .parts,
+  .garage .parts span {
+    gap: 1px;
+    font-size: 13px;
+  }
+  .parts svg {
+    width: 18px;
+  }
+  .garage .upgrade {
+    gap: 4px;
+    padding: 7px 5px;
+    font-size: 16px;
+  }
+  .upgrade > svg {
+    width: 33px;
+  }
+  .upgrade button {
+    min-width: 92px;
+    padding: 7px 4px 10px;
+    font-size: 14px;
+  }
+  .upgrade small,
+  .work-tip {
+    font-size: 13px;
+  }
+}
+@media (max-height: 510px) and (min-width: 600px) {
+  .tool-link.garage-link {
+    top: 122px;
+    right: calc(var(--edge) + 96px);
+  }
+  .travel-action,
+  .travel-action.remote,
+  .travel-action:not(.remote) {
+    bottom: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .boss-meter {
+    top: var(--edge);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 190px;
+    width: 30vw;
+  }
+}
+.game:has(.boss-meter):has(.toast) .travel-guide {
+  display: none;
+}
+.boss-meter ~ .toast {
+  top: auto;
+  bottom: max(12px, var(--edge));
+  max-width: 95vw;
+  white-space: normal;
+  text-align: center;
+  padding: 9px 14px;
+  font-size: clamp(15px, 1.75vw, 19px);
+  width: max-content;
+}

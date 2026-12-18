@@ -1,0 +1,569 @@
+.quickbar .build-button {
+  background: linear-gradient(#ffe776, #ffb21b);
+  flex-direction: column;
+  box-shadow:
+    inset 0 3px #fff7af,
+    inset 0 -4px #d27212;
+  font-size: clamp(13px, 1vw, 16px);
+}
+.quickbar .build-button svg {
+  height: 49%;
+  width: 54%;
+  fill: #fff2be;
+}
+.quickbar .build-button span {
+  margin-bottom: -3px;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .quickbar {
+    --cell: clamp(30px, 10.1vw, 49px);
+  }
+  .quickbar .build-button span {
+    font-size: 11px;
+  }
+}
+.architect {
+  --margin: clamp(16px, 2.1vw, 36px);
+  --tile: clamp(66px, 5.45vw, 92px);
+  --lift: 0 4px 0 #0d2642, 0 8px 12px #08274948, inset 0 3px #fff8;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.architect button {
+  pointer-events: auto;
+}
+.architect kbd {
+  background: #142f50;
+  color: #fff;
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 19px;
+  min-width: 19px;
+}
+.site-title,
+.build-help,
+.finish-build,
+.plan-card,
+.builder-toolbar,
+.build-actions,
+.build-offline,
+.zoom-tools {
+  position: absolute;
+}
+.site-title,
+.finish-build,
+.zoom-tools,
+.plan-card,
+.blueprints,
+.make-piece,
+.confirm-build,
+.turn-build {
+  border: 3px solid var(--ink);
+  box-shadow: var(--lift);
+  background: var(--cream);
+}
+.site-title,
+.site-title span,
+.plan-name,
+.plan-name span,
+.ingredients,
+.build-help,
+.finish-build,
+.make-piece,
+.turn-build,
+.confirm-build,
+.build-offline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-title {
+  left: var(--margin);
+  top: var(--margin);
+  background: #ffcb27;
+  border-radius: 19px;
+  font-size: 23px;
+  height: 53px;
+  padding: 0 9px 0 14px;
+  gap: 14px;
+}
+.site-title strong {
+  font: 1000 17px/28px var(--number);
+  background: #173655;
+  color: #fff;
+  padding: 0 10px;
+  border-radius: 11px;
+}
+.site-title small {
+  color: #cce9ff;
+}
+.build-help,
+.build-note,
+.build-offline {
+  background: #112d4eed;
+  color: white;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow:
+    0 3px #0e273943,
+    inset 0 2px #ffffff27;
+  border-radius: 28px;
+}
+.build-help {
+  top: calc(var(--margin) + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 21px;
+  font-size: 16px;
+  gap: 13px;
+}
+.build-help i {
+  height: 14px;
+  width: 1px;
+  background: #fff5;
+}
+.finish-build {
+  font-size: 21px;
+  right: var(--margin);
+  top: var(--margin);
+  height: 51px;
+  padding: 0 15px;
+  border-radius: 18px;
+}
+.build-offline {
+  top: calc(var(--margin) + 65px);
+  left: var(--margin);
+  padding: 5px 10px;
+}
+.zoom-tools {
+  right: var(--margin);
+  top: calc(var(--margin) + 72px);
+  display: grid;
+  border-radius: 15px;
+}
+.zoom-tools button {
+  width: 40px;
+  height: 40px;
+}
+.zoom-tools button + button {
+  border-top: 2px solid #cbdae3;
+}
+.zoom-tools svg {
+  stroke-width: 3;
+}
+.builder-toolbar {
+  bottom: var(--margin);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.blueprints {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #143457f7;
+  border-radius: 23px;
+  padding: 9px;
+}
+.blueprints button {
+  position: relative;
+  width: var(--tile);
+  height: calc(var(--tile) + 10px);
+  background: linear-gradient(#fffef8, #f4ecd9);
+  box-shadow:
+    inset 0 3px white,
+    inset 0 -4px #a8b3bd;
+  border-radius: 13px;
+  flex-direction: column;
+  gap: 2px;
+  font-size: clamp(12px, 1.04vw, 16px);
+  white-space: nowrap;
+}
+.blueprints svg {
+  width: 75%;
+  height: 65%;
+  filter: drop-shadow(0 2px #37261422);
+}
+.blueprints kbd,
+.blueprints b {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  border-radius: 10px;
+}
+.blueprints b {
+  left: auto;
+  right: 1px;
+  background: #007961;
+  font: 1000 14px/20px var(--number);
+  padding: 0 5px;
+  color: white;
+}
+.blueprints button[aria-pressed='true'] {
+  transform: translateY(-6px);
+  z-index: 1;
+  background: linear-gradient(#fff397, #ffbf13);
+  box-shadow:
+    0 4px #c56b10,
+    0 0 0 3px #fff5af,
+    inset 0 -3px #e49618,
+    inset 0 3px #fff;
+}
+.blueprints .remove-tool {
+  background: #ffb099;
+  box-shadow:
+    inset 0 3px #ffe5d4,
+    inset 0 -4px #d66f47;
+}
+.blueprints .remove-tool[aria-pressed='true'] {
+  background: #ff7652;
+  box-shadow:
+    0 4px #a34130,
+    0 0 0 3px #ffd9ce,
+    inset 0 -3px #dc5528;
+}
+.blueprints .remove-tool svg {
+  width: 50%;
+  padding: 4px 0;
+}
+.build-note {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  padding: 8px 18px;
+}
+.build-note.blocked {
+  background: #9d3042;
+}
+.build-note.success {
+  background: #046d65;
+}
+.plan-card,
+.build-actions {
+  bottom: var(--margin);
+}
+.plan-card {
+  left: var(--margin);
+  padding: 14px;
+  width: clamp(242px, 20vw, 304px);
+  border-radius: 21px;
+}
+.plan-name {
+  justify-content: space-between;
+  gap: 3px;
+}
+.plan-name strong {
+  font-size: 21px;
+  font-weight: 400;
+}
+.plan-name span {
+  background: #dfedf2;
+  padding: 3px 8px;
+  gap: 4px;
+  border-radius: 10px;
+  color: #224767;
+  font-size: 15px;
+}
+.ingredients {
+  gap: 4px;
+  margin: 9px 0 11px;
+}
+.ingredients button {
+  min-width:0;
+  flex: 1;
+  border-radius: 11px;
+  background: #d6f7e7;
+  color: #00644e;
+  gap: 4px;
+  font: 1000 16px/1 var(--number);
+  padding: 6px 1px;
+}
+.ingredients .short {
+  background: #ffe4da;
+  color: #a23724;
+}
+.ingredients svg {
+  width: 29px;
+  height: 29px;
+}
+.ingredients small {
+  font-size: 14px;
+}
+.plan-card p {
+  margin: 8px 0 0;
+  color: #46617c;
+  line-height: 1.45;
+}
+.make-piece,
+.turn-build,
+.confirm-build {
+  padding: 0 13px;
+  border-radius: 15px;
+  height: 42px;
+  font-size: 18px;
+  box-shadow:
+    0 3px 0 var(--ink),
+    0 5px 8px #10284840,
+    inset 0 3px #ffffff8f;
+}
+.make-piece {
+  width: 100%;
+  background: #ffd02b;
+  border-width: 2px;
+  height: 37px;
+  border-radius: 12px;
+}
+.architect button:disabled {
+  background: #dde4e6;
+  color: #627383;
+  filter: none;
+  scale: 1;
+  cursor: default;
+  border-color: #a1b1bc;
+  box-shadow: 0 2px 0 #798b9d;
+}
+.architect button:disabled kbd {
+  background: #8093a5;
+}
+.build-actions {
+  right: var(--margin);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+.confirm-build {
+  height: 60px;
+  min-width: 194px;
+  font-size: 21px;
+  background: #37e1b3;
+  box-shadow:
+    var(--lift),
+    inset 0 -5px #09aba2;
+  border-radius: 18px;
+}
+.find-supply {
+  background: #ffca26;
+  box-shadow:
+    var(--lift),
+    inset 0 -5px #e89618;
+}
+.salvage {
+  background: #ff926e;
+  box-shadow:
+    var(--lift),
+    inset 0 -5px #e55e43;
+}
+@media (max-width: 1150px) {
+  .architect {
+    --margin: 14px;
+    --tile: 5.55vw;
+  }
+  .plan-card {
+    width: 220px;
+    padding: 11px;
+  }
+  .plan-name strong {
+    font-size: 18px;
+  }
+  .ingredients button {
+    font-size: 14px;
+    gap: 2px;
+  }
+  .ingredients svg {
+    width: 24px;
+    height: 24px;
+  }
+  .build-help {
+    font-size: 14px;
+    gap: 8px;
+    padding: 10px 13px;
+  }
+  .confirm-build {
+    font-size: 18px;
+    min-width: 165px;
+  }
+  .blueprints {
+    gap: 4px;
+    padding: 6px;
+    border-radius: 17px;
+  }
+  .blueprints button {
+    border-radius: 10px;
+  }
+  .blueprints kbd,
+  .blueprints b {
+    font-size: 11px;
+    line-height: 16px;
+    min-width: 16px;
+    padding: 0 3px;
+  }
+}
+@media (max-width: 960px), (pointer: coarse) {
+  .architect {
+    --tile: clamp(36px, 11.95vw, 62px);
+    --margin: 12px;
+  }
+  .architect kbd,
+  .build-help {
+    display: none;
+  }
+  .site-title,
+  .finish-build {
+    height: 42px;
+    font-size: 18px;
+    gap: 6px;
+    padding: 0 9px;
+    border-radius: 15px;
+  }
+  .site-title strong {
+    font-size: 14px;
+    line-height: 25px;
+    padding: 0 6px;
+  }
+  .zoom-tools {
+    top: 70px;
+  }
+  .zoom-tools button {
+    width: 34px;
+    height: 34px;
+  }
+  .zoom-tools svg {
+    width: 18px;
+  }
+  .builder-toolbar {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .build-actions,
+  .plan-card {
+    bottom: calc(var(--tile) + max(12px, env(safe-area-inset-bottom)) + 42px);
+  }
+  .build-actions {
+    gap: 9px;
+  }
+  .plan-card {
+    width: 209px;
+    border-radius: 15px;
+    padding: 9px;
+  }
+  .plan-name strong {
+    font-size: 17px;
+  }
+  .plan-name span {
+    font-size: 13px;
+    padding: 2px 6px;
+  }
+  .plan-name span svg {
+    width: 13px;
+  }
+  .make-piece,
+  .turn-build,
+  .confirm-build {
+    height: 36px;
+    min-width: 0;
+    gap: 4px;
+    font-size: 16px;
+    border-radius: 12px;
+    padding: 0 9px;
+  }
+  .make-piece {
+    height: 30px;
+    font-size: 15px;
+  }
+  .confirm-build {
+    height: 46px;
+  }
+  .confirm-build svg {
+    width: 18px;
+  }
+  .ingredients {
+    margin: 5px 0 7px;
+  }
+  .ingredients button {
+    padding: 3px 1px;
+  }
+  .build-note {
+    font-size: 15px;
+    bottom: calc(100% + 143px);
+    padding: 6px 12px;
+  }
+  .blueprints button {
+    font-size: 11px;
+    gap: 0;
+  }
+  .blueprints button:nth-child(6) span {
+    font-size: 0;
+  }
+  .blueprints button:nth-child(6) span::after {
+    content: '오두막';
+    font-size: 11px;
+  }
+  .plan-card p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1150px) {
+  .ingredients:has(button:nth-child(3)) button:has(.large-count){
+    flex-direction:column;gap:0;
+  }
+}
+@media (max-width: 365px) {
+  .architect {
+    --margin: 6px;
+    --tile: 11.7vw;
+  }
+  .plan-card {
+    width: 180px;
+    padding: 6px;
+  }
+  .plan-name strong {
+    font-size: 15px;
+  }
+  .confirm-build,
+  .turn-build {
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  .ingredients svg {
+    width: 20px;
+  }
+}
+@media (max-height: 540px) and (min-width: 660px) {
+  .architect {
+    --tile: 6.2vw;
+    --margin: 10px;
+  }
+  .build-help,
+  .architect kbd {
+    display: none;
+  }
+  .plan-card,
+  .build-actions {
+    bottom: 12px;
+  }
+  .plan-card {
+    width: 22vw;
+  }
+  .plan-name strong {
+    font-size: 16px;
+  }
+  .ingredients button {
+    flex-direction: column;
+    font-size: 13px;
+  }
+  .plan-name span {
+    padding: 2px 4px;
+    white-space: nowrap;
+  }
+  .plan-name span svg {
+    display: none;
+  }
+  .build-note {
+    bottom: calc(100% + 12px);
+  }
+  .blueprints button span {
+    font-size: 11px;
+  }
+}

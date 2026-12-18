@@ -1,0 +1,105 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Checkpoint {
+  slot      String    @id
+  // Stage 1–5 saves do not belong to any account.
+  userId    String?   @unique
+  owner     User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revision  Int       @default(0)
+  savedAt   DateTime?
+  x         Float
+  z         Float
+  yaw       Float
+  visited   String[]
+  inventory Json      @default("{\"wood\":0,\"stone\":0,\"leaf\":0,\"gold\":0}")
+  depleted  Json      @default("{}")
+  selected  Int       @default(0)
+  stock     Json      @default("{\"stone\":0,\"plank\":0,\"window\":0,\"roof\":0,\"lamp\":0,\"cabin\":0}")
+  builds    Json      @default("[]")
+  adventure Json      @default("{\"elapsed\":0,\"health\":100,\"hunger\":100,\"food\":2,\"gems\":0,\"blade\":false,\"armor\":false,\"xp\":0,\"kills\":0,\"opened\":[],\"claimed\":[],\"respawns\":[0,0,0]}")
+  voyage    Json      @default("{\"car\":false,\"boat\":false,\"discovered\":false,\"cleared\":false,\"relics\":0,\"bladeRank\":0,\"armorRank\":0,\"veins\":[0,0,0],\"bossReady\":0}")
+}
+
+model User {
+  id            String      @id
+  name          String
+  email         String      @unique
+  emailVerified Boolean     @default(false)
+  image         String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  checkpoint    Checkpoint?
+  shopOrders    ShopOrder[]
+}
+
+// Migration 007 limits each player and product to one pending, confirming or paid order.
+model ShopOrder {
+  orderId    String    @id
+  userId     String
+  owner      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId  String
+  amount     Int
+  status     String    @default("PENDING")
+  paymentKey String?   @unique
+  keyScope   String?
+  equipped   Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+  approvedAt DateTime?
+
+  @@index([userId, createdAt])
+}
+
+model Session {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}

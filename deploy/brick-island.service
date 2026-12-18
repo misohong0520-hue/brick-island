@@ -1,0 +1,33 @@
+[Unit]
+Description=Brick Island Express API
+After=network.target
+
+[Service]
+Type=simple
+User=brick-island
+Group=brick-island
+WorkingDirectory=/opt/brick-island/current/backend
+Environment=NODE_ENV=production
+Environment=PORT=4171
+Environment=BETTER_AUTH_URL=https://brick.hongsik.blog
+Environment=BRICK_DATA_DIR=/var/lib/brick-island/data
+EnvironmentFile=/etc/brick-island/auth.env
+ExecStart=/opt/brick-island/node/bin/node dist/server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+StateDirectory=brick-island
+StateDirectoryMode=0700
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

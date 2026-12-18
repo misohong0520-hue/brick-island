@@ -1,0 +1,16 @@
+{
+  "name": "brick-island",
+  "private": true,
+  "version": "0.8.0",
+  "scripts": {
+    "setup": "npm ci && npm --prefix frontend ci && npm --prefix backend ci",
+    "dev": "concurrently -k -n backend,frontend \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix frontend test && npm --prefix backend test",
+    "typecheck": "npm --prefix frontend run typecheck && npm --prefix backend run typecheck",
+    "test:browser": "npm --prefix frontend run test:browser"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
